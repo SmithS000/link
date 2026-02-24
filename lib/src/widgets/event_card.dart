@@ -22,6 +22,8 @@ class _EventCardState extends State<EventCard> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final _color = Theme.of(context).colorScheme;
+
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Stack(
@@ -31,7 +33,12 @@ class _EventCardState extends State<EventCard> {
             width: size.width,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
-              color: Colors.amber,
+              gradient: LinearGradient(colors: [
+                 _color.primary,
+                 _color.secondary,
+                 _color.tertiary
+
+              ]),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -41,7 +48,7 @@ class _EventCardState extends State<EventCard> {
                   height: size.height / 12,
                   width: size.width,
                   decoration: BoxDecoration(
-                    color: Colors.cyan,
+                    color: _color.secondary,
                     borderRadius: BorderRadius.only(
                       bottomLeft: Radius.circular(20),
                       bottomRight: Radius.circular(20),
@@ -68,7 +75,7 @@ class _EventCardState extends State<EventCard> {
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.rectangle,
-                color: Colors.blue,
+                color: _color.tertiary,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(12.0),
@@ -82,7 +89,7 @@ class _EventCardState extends State<EventCard> {
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.pink,
+                color: _color.primaryContainer,
               ),
               child: IconButton(
                 icon: isSelected

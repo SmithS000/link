@@ -1,8 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:link/src/screens/home/home_page.dart';
+import 'package:link/src/provider/nav_provider.dart';
+import 'package:link/src/provider/theme_provider.dart';
+import 'package:link/src/routes/routes.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const Link());
+  runApp(
+    MultiProvider(
+      providers: [
+       ChangeNotifierProvider(create: (context) =>  NavProvider()),
+       ChangeNotifierProvider(create: (context) => ThemeProvider()),
+      ],
+      child: const Link(),
+     )
+  );
 }
 
 class Link extends StatelessWidget {
@@ -12,11 +23,11 @@ class Link extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
+      theme: Provider.of<ThemeProvider>(context).theme,
        
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: HomePage(),
+       
+      initialRoute: "/main_layout",
+      routes: Routes.getRoutes,
     );
   }
 }
