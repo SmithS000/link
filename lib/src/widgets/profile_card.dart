@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 class ProfileCard extends StatelessWidget {
   final String image;
   final String username;
+  final String email;
   final VoidCallback onTap;
 
   const ProfileCard({
     super.key,
     required this.username,
+    required this.email,
     required this.image,
     required this.onTap,
   });
@@ -31,6 +33,7 @@ class ProfileCard extends StatelessWidget {
             ),
           ),
           title: Text(username),
+          subtitle: Text(email),
           trailing: IconButton(
             icon: Icon(Icons.settings),
             onPressed: onTap

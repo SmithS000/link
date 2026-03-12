@@ -19,18 +19,21 @@ class _CategoriesState extends State<Categories> {
       padding: const EdgeInsets.all(8.0),
       child: SizedBox(
         width: size.width,
-        height: size.height/25,
+        height: size.height / 25,
         child: ListView.separated(
-          separatorBuilder: (context, index) => SizedBox(width: 5),
+          separatorBuilder: (context, index) => SizedBox(width: 10),
           itemCount: categories.length,
           scrollDirection: Axis.horizontal,
           itemBuilder: (context, index) {
             final data = categories[index];
-            final isSelected = selectedLabel == data; 
+            final isSelected = selectedLabel == data;
 
             return GestureDetector(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
                   color: isSelected ? Colors.amber : Colors.grey,
@@ -45,7 +48,7 @@ class _CategoriesState extends State<Categories> {
               onTap: () {
                 setState(() {
                   selectedLabel = data;
-                });
+                }); 
               },
             );
           },

@@ -15,6 +15,7 @@ class ProfilePage extends StatelessWidget {
 
     return SafeArea(
       top: false,
+      bottom: false,
       child: Scaffold(
         appBar: AppBar(),
         body: Padding(
@@ -27,10 +28,10 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   ProfileCard(
                     username: "Habibti",
+                    email: "habibti@gmail.com",
                     image: "assets/image_2.jpg",
                     onTap: () {
-                     navigateTo("/settings", context);
-                      
+                      navigateTo("/settings", context);
                     },
                   ),
                 ],
@@ -41,15 +42,12 @@ class ProfilePage extends StatelessWidget {
                   Settingtile(
                     title: "change password",
                     subtitle: "",
-                    onTap: () {
-                    
-                    },
+                    onTap: () {},
                   ),
                   Settingtile(
                     title: "Log out",
                     subtitle: "",
                     onTap: () {
-
                     },
                   ),
                   Switchtiles(

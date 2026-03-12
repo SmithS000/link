@@ -1,16 +1,33 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:link/src/layout/main_layout.dart';
+import 'package:link/src/screens/discover/discover.dart';
+import 'package:link/src/screens/eventDetails/event_details_page.dart';
 import 'package:link/src/screens/home/home_page.dart';
 import 'package:link/src/screens/settings/settings_page.dart';
 
 class Routes {
   static const String layout = "/main_layout";
   static const String home = "/home";
+  static const String details = "/details";
+  static const String discover = "/discover";
   static const String settings = "/settings";
 
   static Map<String, WidgetBuilder> get getRoutes => {
     layout: (context) => const MainLayout(),
     home: (context) => const HomePage(),
+    discover: (context) => const Discover(),
     settings: (context) => const SettingsPage(),
   };
+
+  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case Routes.details:
+        final args = settings.arguments as EventDetailsPage;
+        return MaterialPageRoute(
+          builder: (_) => EventDetailsPage(event: args.event),
+        );
+      default:
+        return MaterialPageRoute(builder: (_) => const HomePage());
+    }
+  }
 }

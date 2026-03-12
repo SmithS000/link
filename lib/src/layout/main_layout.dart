@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:link/src/provider/nav_provider.dart';
+import 'package:link/src/screens/discover/discover.dart';
 import 'package:link/src/screens/home/home_page.dart';
 import 'package:link/src/screens/my_event/my_events.dart';
 import 'package:link/src/screens/profile/profile_page.dart';
@@ -11,6 +12,7 @@ class MainLayout extends StatelessWidget {
 
   List<Widget> get _pages => [
     HomePage(),
+    Discover(),
     MyEvents(),
     ProfilePage(),
   ];
@@ -49,13 +51,13 @@ class MainLayout extends StatelessWidget {
                   tabBorderRadius: 15,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 20,
-                    vertical: 5,
+                    vertical: 8,
                   ),
                   gap: 12,
 
                   tabs: const [
                     GButton(icon: Icons.home, text: 'Home'),
-                    // GButton(icon: Icons.search_rounded, text: ''),
+                    GButton(icon: Icons.search_rounded, text: 'discover'),
                     GButton(icon: Icons.favorite_border_sharp, text: ''),
                     GButton(icon: Icons.settings, text: 'Settings'),
                   ],

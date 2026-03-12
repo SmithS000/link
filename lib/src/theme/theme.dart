@@ -44,7 +44,7 @@ import 'package:flutter/material.dart';
     colorScheme: ColorScheme.dark(
 
       primary: Color(0xFFD0BCFF), 
-    onPrimary: Color.fromARGB(255, 202, 139, 4),
+    onPrimary: Color.fromARGB(255, 4, 73, 91),
 
     secondary: Color(0xFFCCC2DC),
     onSecondary: Color.fromARGB(255, 10, 170, 74),

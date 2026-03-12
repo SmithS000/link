@@ -28,6 +28,7 @@ class Link extends StatelessWidget {
        
       initialRoute: "/main_layout",
       routes: Routes.getRoutes,
+      onGenerateRoute: Routes.onGenerateRoute,
     );
   }
 }

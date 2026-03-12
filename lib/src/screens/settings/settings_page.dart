@@ -14,8 +14,10 @@ class _SettingsPageState extends State<SettingsPage> {
       top: false,
       bottom: false,
       child: Scaffold(
+        appBar: AppBar(),
         body: Column(
           children: [
+
           ],
         ),
       ),
