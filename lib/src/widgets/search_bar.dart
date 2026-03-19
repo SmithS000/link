@@ -2,17 +2,18 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:link/src/models/enent_model.dart';
+import 'package:link/src/provider/event_provider.dart';
 import 'package:link/src/screens/discover/discover.dart';
 import 'package:link/src/screens/eventDetails/event_details_page.dart';
 import 'package:link/src/widgets/event_card.dart';
 import 'package:link/src/widgets/listview_cards.dart';
 import 'package:link/src/widgets/location_card.dart';
 import 'package:link/src/widgets/search_cards.dart';
+import 'package:provider/provider.dart';
 
 class SearchBarDelegate extends SearchDelegate {
-  final List<EventModel> event;
 
-  SearchBarDelegate(this.event);
+  SearchBarDelegate() : super(searchFieldLabel: 'Search events...');
 
   @override
   List<Widget>? buildActions(BuildContext context) {
@@ -39,8 +40,10 @@ class SearchBarDelegate extends SearchDelegate {
   @override
   Widget buildSuggestions(BuildContext context) {
     // handles the event suggestion
-    final suggestions = event.where((events) {
-      return events.eventTitle.toLowerCase().contains(query.toLowerCase());
+    final events = context.watch<EventProvider>().events;
+
+    final suggestions = events.where((events) {
+      return events.title.toLowerCase().contains(query.toLowerCase());
     }).toList();
 
     return Column(
@@ -94,7 +97,7 @@ class SearchBarDelegate extends SearchDelegate {
                 return SearchCards(
                   eventModel: event,
                   onTap: () {
-                    query = event.eventTitle;
+                    query = event.title;
                     showResults(context);
                   },
                 );
@@ -109,9 +112,10 @@ class SearchBarDelegate extends SearchDelegate {
   @override
   Widget buildResults(BuildContext context) {
     // handle the search results
+    final events = context.watch<EventProvider>().events;
 
-    final results = event.where((events) {
-      return events.eventTitle.toLowerCase().contains(query.toLowerCase());
+    final results = events.where((events) {
+      return events.title.toLowerCase().contains(query.toLowerCase());
     }).toList();
 
     return Column(

@@ -15,10 +15,13 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final media = MediaQuery.of(context);
+    final size = media.size;
+    final bottomPadding = media.padding.bottom;  
 
     return Scaffold(
       body: Padding(
@@ -54,29 +57,32 @@ class _HomePageState extends State<HomePage> {
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
                                       Padding(
-                                          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10 ),
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 10,
+                                        ),
                                         child: FloatingActionButton(
                                           mini: true,
                                           shape: ShapeBorder.lerp(
                                             RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(
-                                                30,
-                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(30),
                                             ),
                                             RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(
-                                                30,
-                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(30),
                                             ),
                                             1,
                                           ),
-                                          child: Icon(Icons.notifications_outlined),
+                                          child: Icon(
+                                            Icons.notifications_outlined,
+                                          ),
                                           onPressed: () {},
                                         ),
                                       ),
                                     ],
                                   ),
-                              
+
                                   SizedBox(height: 10),
                                   SizedBox(
                                     child: Column(
@@ -89,7 +95,7 @@ class _HomePageState extends State<HomePage> {
                                             ),
                                           ],
                                         ),
-                                  
+
                                         Row(
                                           children: [
                                             Text(
@@ -108,13 +114,7 @@ class _HomePageState extends State<HomePage> {
                                     onTap: () {
                                       showSearch(
                                         context: context,
-                                        delegate: SearchBarDelegate([
-                                          EventModel(
-                                            eventTitle: "Love island",
-                                            date: "Dec 12",
-                                            location: "Kingston",
-                                          ),
-                                        ]),
+                                        delegate: SearchBarDelegate(),
                                       );
                                     },
                                   ),
@@ -131,28 +131,6 @@ class _HomePageState extends State<HomePage> {
                     Positioned(
                       bottom: 20,
                       child: CarouselCards(
-                        events: [
-                          EventCard(
-                            event: EventModel(
-                              eventTitle: "Love island",
-                              date: "Dec 12",
-                              location: "Kingston",
-                            ),
-                            ontap: () {
-                              Navigator.pushNamed(
-                                context,
-                                '/details',
-                                arguments: EventDetailsPage(
-                                  event: EventModel(
-                                    eventTitle: "Love island",
-                                    date: "Dec 12",
-                                    location: "Kingston",
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ],
                       ),
                     ),
                   ],
@@ -176,30 +154,7 @@ class _HomePageState extends State<HomePage> {
 
                 SizedBox(
                   height: size.height,
-                  child: ListviewCards(
-                    eventCards: [
-                      EventCard(
-                        event: EventModel(
-                          eventTitle: "Love island",
-                          date: "Dec 12",
-                          location: "Kingston",
-                        ),
-                        ontap: () {
-                          Navigator.pushNamed(
-                            context,
-                            "/details",
-                            arguments: EventDetailsPage(
-                              event: EventModel(
-                                eventTitle: "Love island",
-                                date: "Dec 12",
-                                location: "Kingston",
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
+                  child: ListviewCards(),
                 ),
               ],
             ),

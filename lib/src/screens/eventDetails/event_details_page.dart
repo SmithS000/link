@@ -54,7 +54,7 @@ class EventDetailsPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(event.eventTitle, style: TextStyle(fontSize: 30)),
+                  Text(event.title, style: TextStyle(fontSize: 30)),
                   Text(event.location, style: TextStyle(fontSize: 20)),
                 ],
               ),
@@ -74,7 +74,7 @@ class EventDetailsPage extends StatelessWidget {
                                 vertical: 5,
                               ),
                               child: Text(
-                                "\$${event.cost ?? eventCost}",
+                                "\$${event.price ?? eventCost}",
                                 style: TextStyle(fontWeight: FontWeight.bold),
                               ),
                             ),
@@ -105,7 +105,7 @@ class EventDetailsPage extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(event.date, style: TextStyle(fontSize: 20)),
+                          Text(event.startDateTime, style: TextStyle(fontSize: 20)),
                           Container(
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
@@ -121,8 +121,8 @@ class EventDetailsPage extends StatelessWidget {
                       Text("Description:"),
                       SizedBox(height: 10),
                       Text(
-                        event.descriptions != null
-                            ? event.descriptions!
+                        event.description != null
+                            ? event.description!
                             : "no description available",
                       ),
                       SizedBox(height: 40),

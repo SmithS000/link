@@ -55,7 +55,7 @@ class _EventCardState extends State<EventCard> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(widget.event.eventTitle, style: TextStyle()),
+                          Text(widget.event.title, style: TextStyle()),
                           Row(
                             children: [
                               Icon(Icons.location_on_outlined, size: 16),
@@ -81,7 +81,7 @@ class _EventCardState extends State<EventCard> {
               ),
               child: Padding(
                 padding: const EdgeInsets.all(12.0),
-                child: Text(widget.event.date, softWrap: true),
+                child: Text(widget.event.startDateTime, softWrap: true),
               ),
             ),
           ),

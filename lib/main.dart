@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:link/src/provider/event_provider.dart';
 import 'package:link/src/provider/nav_provider.dart';
 import 'package:link/src/provider/theme_provider.dart';
 import 'package:link/src/routes/routes.dart';
@@ -10,6 +11,7 @@ void main() {
       providers: [
        ChangeNotifierProvider(create: (context) =>  NavProvider()),
        ChangeNotifierProvider(create: (context) => ThemeProvider()),
+       ChangeNotifierProvider(create: (context) => EventProvider()),
       ],
       child: const Link(),
      )
