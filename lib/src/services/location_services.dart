@@ -1,5 +1,4 @@
 import 'package:geolocator/geolocator.dart';
-import 'package:link/src/models/enent_model.dart';
 
 class LocationServices {
   Future<Position> requesttcurrentPosition() async {
@@ -30,9 +29,6 @@ class LocationServices {
       desiredAccuracy: LocationAccuracy.high,
     );
   }
- 
-
-  
 
 
 }

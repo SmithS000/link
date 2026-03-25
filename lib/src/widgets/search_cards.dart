@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:link/src/models/enent_model.dart';
+import 'package:link/src/models/event_model.dart';
 import 'package:link/src/provider/event_provider.dart';
 import 'package:provider/provider.dart';
 

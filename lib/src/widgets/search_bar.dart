@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:link/src/models/enent_model.dart';
+import 'package:link/src/models/event_model.dart';
 import 'package:link/src/provider/event_provider.dart';
 import 'package:link/src/screens/discover/discover.dart';
 import 'package:link/src/screens/eventDetails/event_details_page.dart';

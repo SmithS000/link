@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class EventModel {
-  int? id;
+  String? id;
   String title;
   String? imageUrl;
   String location;
@@ -28,20 +28,26 @@ class EventModel {
   });
 
   factory EventModel.fromJSON(Map<String, dynamic> json) {
-  return EventModel(
-    id: json["id"] ?? 0,
-    title: json["title"] ?? "",
-    imageUrl: json["image_url"] ?? "",
-    location: json["location"] ?? "",
-    startDateTime: json["start_datetime"] ?? "",
-    endDateTime: json["end_datetime"] ?? "",
-    price: json["price"] != null ? double.parse(json["price"].toString()) : 0.0,
-    category: json["category"] ?? "",
-    description: json["description"] ?? "",
-    latitude: json["latitude"] != null ? (json["latitude"] as num).toDouble() : 0.0,
-    longitude: json["longitude"] != null ? (json["longitude"] as num).toDouble() : 0.0,
-  );
-}
+    return EventModel(
+      id: json['id']?.toString() ?? '',
+      title: json["title"] ?? "",
+      imageUrl: json["image_url"] ?? "",
+      location: json["location"] ?? "",
+      startDateTime: json["start_datetime"] ?? "",
+      endDateTime: json["end_datetime"] ?? "",
+      price: json["price"] != null
+          ? double.parse(json["price"].toString())
+          : 0.0,
+      category: json["category"] ?? "",
+      description: json["description"] ?? "",
+      latitude: json["latitude"] != null
+          ? (json["latitude"] as num).toDouble()
+          : 0.0,
+      longitude: json["longitude"] != null
+          ? (json["longitude"] as num).toDouble()
+          : 0.0,
+    );
+  }
   Map<String, dynamic> toJSON() {
     return {
       "id": id,

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart';
-import 'package:link/src/models/enent_model.dart';
+import 'package:link/src/models/event_model.dart';
 import 'package:link/src/api/api_client.dart';
 
 //Responsible for communicating with backend endpoints.
@@ -12,12 +12,11 @@ class EventServices {
     try {
       final response = await ApiClient.get("/api/event/getAllEvents");
 
-      print('STATUS CODE: ${response.statusCode}');
-      print('RESPONSE BODY: ${response.body}');
+      // print('STATUS CODE: ${response.statusCode}');
+      // print('RESPONSE BODY: ${response.body}');
 
       if (response.statusCode == 200) {
 
-        // final List data = jsonDecode(response.body);
          final decoded = jsonDecode(response.body);
 
          final List events = decoded['data'];
@@ -43,8 +42,8 @@ class EventServices {
         throw Exception("Empty response from server");
       }
 
-      print(response.statusCode);
-      print(response.body);
+      // print(response.statusCode);
+      // print(response.body);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = jsonDecode(response.body);

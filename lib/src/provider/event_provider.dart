@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:link/src/models/enent_model.dart';
+import 'package:link/src/models/event_model.dart';
 import 'package:link/src/repository/event_repository.dart';
 
 class EventProvider with ChangeNotifier {
@@ -18,7 +18,7 @@ class EventProvider with ChangeNotifier {
 
       _events = await _eventRepository.fetchEvents();
 
-      print("EVENT COUNT: ${_events.length}");
+      // print("EVENT COUNT: ${_events.length}");
     } catch (e) {
       print("Error fetching events: $e");
     } finally {

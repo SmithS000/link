@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:link/src/provider/auth_provider.dart';
 import 'package:link/src/provider/event_provider.dart';
 import 'package:link/src/provider/nav_provider.dart';
+import 'package:link/src/provider/reminder_provider.dart';
 import 'package:link/src/provider/theme_provider.dart';
+import 'package:link/src/provider/user_provider.dart';
 import 'package:link/src/routes/routes.dart';
+import 'package:link/src/widgets/auth_gate.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -10,8 +14,11 @@ void main() {
     MultiProvider(
       providers: [
        ChangeNotifierProvider(create: (context) =>  NavProvider()),
+       ChangeNotifierProvider(create: (context) =>  AuthProvider()),
+       ChangeNotifierProvider(create: (context) =>  ProfileProvider()),
        ChangeNotifierProvider(create: (context) => ThemeProvider()),
        ChangeNotifierProvider(create: (context) => EventProvider()),
+       ChangeNotifierProvider(create: (context) =>  ReminderProvider()),
       ],
       child: const Link(),
      )
@@ -26,9 +33,9 @@ class Link extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: Provider.of<ThemeProvider>(context).theme,
-       
-       
-      initialRoute: "/main_layout",
+      
+      home: AuthGate(),
+      // initialRoute: "/login",
       routes: Routes.getRoutes,
       onGenerateRoute: Routes.onGenerateRoute,
     );

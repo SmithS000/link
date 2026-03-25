@@ -21,7 +21,7 @@ class _CategoriesState extends State<Categories> {
         width: size.width,
         height: size.height / 25,
         child: ListView.separated(
-          separatorBuilder: (context, index) => SizedBox(width: 10),
+          separatorBuilder: (context, index) => SizedBox(width: 15),
           itemCount: categories.length,
           scrollDirection: Axis.horizontal,
           itemBuilder: (context, index) {
@@ -31,12 +31,12 @@ class _CategoriesState extends State<Categories> {
             return GestureDetector(
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
+                  horizontal: 22,
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
-                  color: isSelected ? Colors.amber : Colors.grey,
+                  color: isSelected ? Colors.cyan : Colors.grey,
                 ),
                 child: Text(
                   data,

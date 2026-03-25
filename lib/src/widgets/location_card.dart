@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:link/src/models/enent_model.dart';
+import 'package:link/src/models/event_model.dart';
 
 class LocationCard extends StatelessWidget {
   final EventModel event;

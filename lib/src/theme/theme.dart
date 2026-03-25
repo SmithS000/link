@@ -1,79 +1,117 @@
 import 'package:flutter/material.dart';
 
+ThemeData lightmode = ThemeData(
+  brightness: Brightness.light,
+  useMaterial3: true,
 
-  ThemeData lightmode = ThemeData(
-    brightness: Brightness.light,
-    colorScheme: ColorScheme.light(
+  scaffoldBackgroundColor: const Color(0xFFF3E5F5),
 
-      primaryContainer: Colors.grey.withOpacity(0.8),
-      primary: Color(0xFFCA529A), 
-      onPrimary: Colors.limeAccent,
+  colorScheme: ColorScheme.light(
+    primary: const Color(0xFF7B1FA2),
+    secondary: const Color(0xFFBA68C8),
+    tertiary: const Color(0xFF9575CD),
 
-      secondary: Color(0xFFAB47BC), 
-      onSecondary: Colors.white,
+    onPrimary: Colors.white,
+    onSecondary: Colors.white,
+    onTertiary: Colors.white,
 
-      tertiary: Color(0xFF7E57C2), 
-      onTertiary: Colors.white,
+    background: const Color(0xFFF3E5F5),
+    onBackground: Colors.black,
 
-      error: Color(0xFFB00020),
-      onError: Colors.white,
+    surface: Colors.white.withOpacity(0.25), // GLASS EFFECT
+    onSurface: Colors.black,
 
-      background: Color(0xFFF6F0FA), 
-      onBackground: Color(0xFF1D1B20),
+    primaryContainer: Colors.white.withOpacity(0.2),
+    surfaceVariant: Colors.white.withOpacity(0.15),
 
-      surface: Colors.white,
-      onSurface: Color(0xFF1D1B20),
+    outline: Colors.white.withOpacity(0.4),
+  ),
 
-      surfaceVariant: Color(0xFFE7DDF2),
-      onSurfaceVariant: Color(0xFF49454F),
+  appBarTheme: AppBarTheme(
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+  ),
 
-      outline: Color(0xFFCAC4D0),
-      shadow: Colors.black,
-      inverseSurface: Color(0xFF2B2930),
-      onInverseSurface: Colors.white,
-      inversePrimary: Color(0xFFD0BCFF),
-      
-      
-      
+  // cardTheme: CardTheme(
+  //   color: Colors.white.withOpacity(0.2),
+  //   elevation: 0,
+  //   shape: RoundedRectangleBorder(
+  //     borderRadius: BorderRadius.circular(20),
+  //   ),
+  // ),
 
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      backgroundColor: const Color(0xFF7B1FA2).withOpacity(0.8),
+      foregroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+      ),
     ),
-  );
+  ),
+);
 
-  ThemeData darkmode = ThemeData(
-    brightness: Brightness.dark,
-    colorScheme: ColorScheme.dark(
+ThemeData darkmode = ThemeData(
+  brightness: Brightness.dark,
+  useMaterial3: true,
 
-      primary: Color(0xFFD0BCFF), 
-    onPrimary: Color.fromARGB(255, 4, 73, 91),
+  scaffoldBackgroundColor: const Color(0xFF0D0B1A),
 
-    secondary: Color(0xFFCCC2DC),
-    onSecondary: Color.fromARGB(255, 10, 170, 74),
+  colorScheme: ColorScheme.dark(
+    primary: const Color(0xFFD0BCFF),
+    secondary: const Color(0xFFB388FF),
+    tertiary: const Color(0xFF7C4DFF),
 
-    tertiary: Color(0xFFEFB8C8),
-    onTertiary: Color(0xFF492532),
+    onPrimary: Colors.black,
+    onSecondary: Colors.black,
 
-    error: Color(0xFFF2B8B5),
-    onError: Color(0xFF601410),
-
-    background: Color(0xFF121212),
+    background: const Color(0xFF0D0B1A),
     onBackground: Colors.white,
 
-    surface: Color(0xFF1E1E1E),
+    surface: Colors.white.withOpacity(0.08), // GLASS
     onSurface: Colors.white,
 
-    surfaceVariant: Color(0xFF49454F),
-    onSurfaceVariant: Color(0xFFCAC4D0),
+    primaryContainer: Colors.white.withOpacity(0.1),
+    surfaceVariant: Colors.white.withOpacity(0.05),
 
-    outline: Color(0xFF938F99),
-    shadow: Colors.black,
-    inverseSurface: Colors.white,
-    onInverseSurface: Colors.black,
-    inversePrimary: Color(0xFF6A1B9A),
+    outline: Colors.white.withOpacity(0.2),
+  ),
 
+  appBarTheme: AppBarTheme(
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+  ),
 
-    primaryContainer: Color.fromARGB(255, 0, 0, 0).withOpacity(0.8)
+  // cardTheme: CardTheme(
+  //   color: Colors.white.withOpacity(0.08),
+  //   elevation: 0,
+  //   shape: RoundedRectangleBorder(
+  //     borderRadius: BorderRadius.circular(20),
+  //   ),
+  // ),
 
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      backgroundColor: const Color(0xFF7C4DFF).withOpacity(0.7),
+      foregroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+      ),
     ),
-  );
+  ),
+);
 
-  
+
+
+//add behind widget to give transparency
+// BackdropFilter(
+//   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+//   child: Container(
+//     decoration: BoxDecoration(
+//       color: Colors.white.withOpacity(0.1),
+//       borderRadius: BorderRadius.circular(20),
+//       border: Border.all(color: Colors.white.withOpacity(0.2)),
+//     ),
+//     child: child,
+//   ),
+// )

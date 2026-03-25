@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:link/src/models/enent_model.dart';
-import 'package:link/src/screens/eventDetails/event_details_page.dart';
 import 'package:link/src/widgets/carousel_cards.dart';
 import 'package:link/src/widgets/categories.dart';
-import 'package:link/src/widgets/event_card.dart';
 import 'package:link/src/widgets/listview_cards.dart';
 import 'package:link/src/widgets/search_bar.dart';
 
@@ -15,13 +12,11 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
-
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final size = media.size;
-    final bottomPadding = media.padding.bottom;  
+    final bottomPadding = media.padding.bottom;
 
     return Scaffold(
       body: Padding(
@@ -52,14 +47,14 @@ class _HomePageState extends State<HomePage> {
                               padding: const EdgeInsets.all(10.0),
                               child: Column(
                                 children: [
-                                  SizedBox(height: 30),
+                                  SizedBox(height: 5),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
                                       Padding(
                                         padding: EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                          vertical: 10,
+                                          horizontal: 5,
+                                          vertical: 5,
                                         ),
                                         child: FloatingActionButton(
                                           mini: true,
@@ -77,13 +72,20 @@ class _HomePageState extends State<HomePage> {
                                           child: Icon(
                                             Icons.notifications_outlined,
                                           ),
-                                          onPressed: () {},
+                                          onPressed: () {
+                                            Navigator.pushNamed(
+                                              context,
+                                              "/reminder",
+                                             
+                                              
+                                            );
+                                          },
                                         ),
                                       ),
                                     ],
                                   ),
 
-                                  SizedBox(height: 10),
+                                  SizedBox(height: 5),
                                   SizedBox(
                                     child: Column(
                                       children: [
@@ -107,7 +109,7 @@ class _HomePageState extends State<HomePage> {
                                       ],
                                     ),
                                   ),
-                                  SizedBox(height: 20),
+                                  SizedBox(height: 10),
                                   SearchBar(
                                     hintText: "Search for events...",
                                     leading: Icon(Icons.search),
@@ -118,7 +120,7 @@ class _HomePageState extends State<HomePage> {
                                       );
                                     },
                                   ),
-                                  SizedBox(height: 20),
+                                  SizedBox(height: 10),
                                   Categories(),
                                 ],
                               ),
@@ -128,21 +130,17 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
 
-                    Positioned(
-                      bottom: 20,
-                      child: CarouselCards(
-                      ),
-                    ),
+                    Positioned(bottom: 20, child: CarouselCards()),
                   ],
                 ),
 
                 SizedBox(height: 10),
                 Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.only(left: 8.0),
                   child: Row(
                     children: [
                       Text(
-                        'For you',
+                        'Upcoming events',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -151,11 +149,8 @@ class _HomePageState extends State<HomePage> {
                     ],
                   ),
                 ),
-
-                SizedBox(
-                  height: size.height,
-                  child: ListviewCards(),
-                ),
+                SizedBox(height: 10),
+                SizedBox(height: size.height, child: ListviewCards()),
               ],
             ),
           ),
@@ -163,4 +158,8 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
+}
+
+void navigateTo(String route, BuildContext context) {
+  Navigator.pushNamed(context, route);
 }

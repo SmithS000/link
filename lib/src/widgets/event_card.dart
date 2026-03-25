@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:link/src/models/enent_model.dart';
+import 'package:link/src/models/event_model.dart';
 import 'package:link/src/widgets/categories.dart';
+import 'package:intl/intl.dart';
+
 
 class EventCard extends StatefulWidget {
   final EventModel event;
@@ -81,7 +83,7 @@ class _EventCardState extends State<EventCard> {
               ),
               child: Padding(
                 padding: const EdgeInsets.all(12.0),
-                child: Text(widget.event.startDateTime, softWrap: true),
+                child: Text(widget.event.startDateTime.toString())
               ),
             ),
           ),
@@ -109,4 +111,9 @@ class _EventCardState extends State<EventCard> {
       ),
     );
   }
+}
+
+String formatEventDate(String date) {
+  final parsedDate = DateTime.parse(date);
+  return DateFormat.yMMMd().add_jm().format(parsedDate);
 }

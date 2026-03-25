@@ -2,15 +2,11 @@ import 'package:flutter/material.dart';
 
 class Settingtile extends StatelessWidget {
   final String title;
-  final String? subtitle;
+  final String? subTitle;
   final VoidCallback? onTap;
+  final Icon? icon;
 
-  const Settingtile({
-    super.key,
-    required this.title,
-    this.subtitle,
-    this.onTap,
-  });
+  const Settingtile({super.key, required this.title, this.subTitle, this.onTap, this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -19,14 +15,15 @@ class Settingtile extends StatelessWidget {
         Column(
           children: [
             ListTile(
+              leading: icon,
               title: Text(title),
-              subtitle: subtitle != null ? Text(subtitle!) : null,
+              subtitle: subTitle != null ? Text(subTitle!) : Text(""),
               trailing: IconButton(
                 icon: Icon(Icons.arrow_right_sharp),
                 onPressed: onTap,
               ),
             ),
-            Divider()
+            // Divider(height: 23)
           ],
         ),
       ],
