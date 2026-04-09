@@ -3,11 +3,12 @@ import 'package:link/src/layout/main_layout.dart';
 import 'package:link/src/screens/auth/login_page.dart';
 import 'package:link/src/screens/auth/registration_page.dart';
 import 'package:link/src/screens/discover/discover.dart';
+import 'package:link/src/screens/event/event_form.dart';
 import 'package:link/src/screens/eventDetails/event_details_page.dart';
 import 'package:link/src/screens/home/home_page.dart';
 import 'package:link/src/screens/notifications/notifications.dart';
 import 'package:link/src/screens/notifications/reminder_page.dart';
-import 'package:link/src/screens/settings/settings_page.dart';
+import 'package:link/src/screens/settings/edit_profile_page.dart';
 
 class Routes {
   static const String login = "/login";
@@ -19,6 +20,8 @@ class Routes {
   static const String settings = "/settings";
   static const String notification = "/notification";
   static const String reminder = "/reminder";
+  static const String event = "/event";
+  static const String editprofile = "/edit";
 
   static Map<String, WidgetBuilder> get getRoutes => {
     login: (context) => const LoginPage(),
@@ -26,9 +29,10 @@ class Routes {
     layout: (context) => const MainLayout(),
     home: (context) => const HomePage(),
     discover: (context) => const Discover(),
-    settings: (context) => const SettingsPage(),
+    editprofile: (context) => const EditProfilePage(),
     notification: (context) => const Notifications(),
     reminder: (context) => const ReminderPage(),
+    event: (context) => const EventForm(),
   };
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {

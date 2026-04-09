@@ -34,6 +34,7 @@ class UserModel {
   String? phone;
   String? profileImageUrl;
   UserRole role;
+  String? bio;
 
   UserModel({
     this.id,
@@ -44,6 +45,7 @@ class UserModel {
     this.phone,
     this.profileImageUrl,
     this.role = UserRole.attendee,
+    this.bio
   });
 
   factory UserModel.fromJSON(Map<String, dynamic> json) {
@@ -59,6 +61,7 @@ class UserModel {
       role: json['role'] != null
           ? stringToUserRole(json['role'])
           : UserRole.attendee,
+      bio: json["bio"] ?? "",
     );
   }
 
@@ -71,6 +74,7 @@ class UserModel {
       'phone': phone,
       'profile_image_url': profileImageUrl,
       'role': userRoleToString(role),
+      'bio': bio
     };
   }
 }

@@ -1,5 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:link/src/models/event_model.dart';
+import 'package:link/src/widgets/descriptions.dart';
 import 'package:link/src/widgets/location_card.dart';
 import 'package:link/src/widgets/reminder.dart';
 import 'package:link/src/widgets/settingSections.dart';
@@ -11,152 +14,304 @@ class EventDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Kinetic Curator Palette Colors
+    const Color kPrimary = Color(0xFF4A40E0);
+    const Color kSecondaryFixed = Color(0xFF89F5E7);
+    const Color kSurface = Color(0xFFF4F6FF);
+    const Color kOnSurface = Color(0xFF203044);
+    const Color kOnSurfaceVariant = Color(0xFF4D5D73);
+
     final size = MediaQuery.sizeOf(context);
-    final myColor = Theme.of(context).colorScheme;
+    final DateTime eventDate = DateTime.parse(event.startDateTime);
 
     return Scaffold(
+      backgroundColor: kSurface,
       body: Stack(
         children: [
-          // Background color container
-          Container(
-            width: double.infinity,
-            color: myColor.secondary,
-            child: Column(
-              children: [
-                Container(
-                  height: size.height * 0.40,
-                  width: double.infinity,
-                  child: event.imageUrl != null
-                      ? Image.asset(event.imageUrl!, fit: BoxFit.cover)
-                      : Center(
-                          child: Icon(
-                            Icons.image_not_supported_outlined,
-                            size: 50,
+          CustomScrollView(
+            slivers: [
+              // Hero Header with Gradient Overlay
+              SliverAppBar(
+                expandedHeight: size.height * 0.45,
+                automaticallyImplyLeading: false,
+                backgroundColor: kSurface,
+                flexibleSpace: FlexibleSpaceBar(
+                  background: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _buildImage(event.imageUrl),
+                      // Hero Overlay Gradient
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.transparent, Colors.black87],
+                            stops: [0.6, 1.0],
                           ),
                         ),
-                ),
-              ],
-            ),
-          ),
-
-          // Back button
-          Positioned(
-            top: 50,
-            left: 10,
-            child: ElevatedButton(
-              onPressed: () => Navigator.pop(context),
-              child: Icon(Icons.arrow_back_ios_new_outlined),
-            ),
-          ),
-
-          // Event title and location
-          Positioned(
-            top: size.height * 0.25,
-            left: 20,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  event.title,
-                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
+                      ),
+                      // Bottom Overlay Content (Title & Price)
+                      Positioned(
+                        bottom: 40,
+                        left: 20,
+                        right: 20,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    event.title,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 28,
+                                      fontWeight: FontWeight.w800,
+                                      fontFamily: 'Manrope',
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.location_on,
+                                        color: Colors.white70,
+                                        size: 14,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Expanded(
+                                        child: Text(
+                                          event.location,
+                                          style: const TextStyle(
+                                            color: Colors.white70,
+                                            fontSize: 13,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: 5),
+                            if ((event.price ?? 0) > 0)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: kPrimary,
+                                  borderRadius: BorderRadius.circular(16),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: kPrimary.withOpacity(0.3),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      "\$${event.price}",
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Text(
-                  event.location,
-                  style: Theme.of(context).textTheme.bodyMedium,
+              ),
+
+              // Info Container
+              SliverToBoxAdapter(
+                child: Container(
+                  transform: Matrix4.translationValues(0, -30, 0),
+                  decoration: const BoxDecoration(
+                    color: kSurface,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(32),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 32,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Header Row: Date & Action
+                        Row(
+                          children: [
+                            Container(
+                              width: 56,
+                              height: 56,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: kPrimary.withOpacity(0.1),
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    DateFormat(
+                                      'MMM',
+                                    ).format(eventDate).toUpperCase(),
+                                    style: const TextStyle(
+                                      color: kPrimary,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    DateFormat('d').format(eventDate),
+                                    style: const TextStyle(
+                                      color: kPrimary,
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    DateFormat('MMM d, yyyy').format(eventDate),
+                                    style: const TextStyle(
+                                      color: kOnSurface,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            IconButton.filledTonal(
+                              onPressed: () => _showBottomPopup(context, event),
+                              icon: const Icon(
+                                Icons.calendar_month_outlined,
+                                color: kPrimary,
+                              ),
+                              style: IconButton.styleFrom(
+                                backgroundColor: kPrimary.withOpacity(0.1),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                minimumSize: const Size(48, 48),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 32),
+
+                        // Description
+                        const Text(
+                          "Description",
+                          style: TextStyle(
+                            color: kOnSurface,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
+
+                        ),
+                        const SizedBox(height: 12),
+
+                        ExpandableText(text: event.description ??  "No description available"),
+                       
+                        const SizedBox(height: 32),
+
+                        // Location Card
+                        const Text(
+                          "Location",
+                          style: TextStyle(
+                            color: kOnSurface,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        LocationCard(event: event),
+                        const SizedBox(height: 100), // Space for bottom nav
+                      ],
+                    ),
+                  ),
                 ),
+              ),
+            ],
+          ),
+
+          // Top Navigation Overlay
+          Positioned(
+            top: MediaQuery.paddingOf(context).top + 10,
+            left: 20,
+            right: 20,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                FloatingActionButton.small(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Icon(Icons.arrow_back_ios),
+                ),
+                const Text(
+                  "Event Details",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                    color: Colors.white,
+                  ),
+                ),
+                FloatingActionButton.small(onPressed: (){}, child: Icon(Icons.share)),
               ],
             ),
           ),
 
-          // Price badge
-          if ((event.price ?? 0) > 0)
-            Positioned(
-              top: size.height * 0.28,
-              right: 20,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: myColor.tertiary,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 5,
-                ),
-                child: Text(
-                  "\$${event.price}",
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-
-          // Bottom info container
+          // Bottom Purchase Navigation
           Positioned(
             bottom: 0,
             left: 0,
             right: 0,
             child: Container(
-              height: size.height / 1.5,
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.paddingOf(context).bottom + 12,
+                top: 12,
+                left: 24,
+                right: 24,
+              ),
               decoration: BoxDecoration(
-                color: myColor.primary,
+                color: Colors.white,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(32),
+                ),
                 boxShadow: [
                   BoxShadow(
-                    offset: const Offset(0, 3),
-                    blurStyle: BlurStyle.outer,
-                    blurRadius: 10,
-                    color: myColor.primary.withOpacity(0.5),
+                    color: kOnSurface.withOpacity(0.06),
+                    blurRadius: 40,
+                    offset: const Offset(0, -20),
                   ),
                 ],
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(20),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          event.startDateTime.toString(),
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.grey.withOpacity(0.5),
-                          ),
-                          child: IconButton(
-                            icon: const Icon(Icons.calendar_month_outlined),
-                            onPressed: () => _showBottomPopup(context, event),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-
-                    // Description
-                    Text(
-                      "Description:",
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      event.description ?? "No description available",
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 30),
-
-                    // Location card
-                    LocationCard(event: event),
-                  ],
-                ),
               ),
             ),
           ),
@@ -173,50 +328,52 @@ class EventDetailsPage extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       useSafeArea: true,
-       isScrollControlled: true,
+      isScrollControlled: true,
       builder: (context) {
-
         return Padding(
           padding: const EdgeInsets.all(16),
           child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min, 
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 50.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
 
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    FloatingActionButton(
-                      mini: true,
-                      onPressed: () => Navigator.pop(context),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      FloatingActionButton(
+                        mini: true,
+                        onPressed: () => Navigator.pop(context),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: const Icon(Icons.close),
                       ),
-                      child: const Icon(Icons.close),
-                    ),
-                    Text(
-                      "Set Reminder",
-                      style: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    FloatingActionButton(
-                      mini: true,
-                      onPressed: () {},
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
+                      Text(
+                        "Set Reminder",
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
-                      child: const Icon(Icons.check),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                Settingsections(
-                  title: "",
-                  children: [Reminder(eventModel: event)],
-                ),
-                const SizedBox(height: 20),
-              ],
+                      FloatingActionButton(
+                        mini: true,
+                        onPressed: () {},
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: const Icon(Icons.check),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Settingsections(
+                    title: "",
+                    children: [Reminder(eventModel: event)],
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
           ),
         );
@@ -224,3 +381,13 @@ class EventDetailsPage extends StatelessWidget {
     );
   }
 }
+
+  Widget _buildImage(String? path) {
+    if (path == null || path.isEmpty) {
+      return Image.asset("assets/party1.webp", fit: BoxFit.cover);
+    }
+    if (path.startsWith('/')) return Image.file(File(path), fit: BoxFit.cover);
+    if (path.startsWith('http')) return Image.network(path, fit: BoxFit.cover);
+    return Image.asset(path, fit: BoxFit.cover);
+  }
+

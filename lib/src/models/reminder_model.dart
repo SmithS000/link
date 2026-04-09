@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
-
 class ReminderModel {
   final int id;
-  final String eventId;
+  final int eventId;          
   final String title;
   final DateTime eventDateTime;
   final DateTime remindAt;
@@ -19,12 +17,16 @@ class ReminderModel {
 
   factory ReminderModel.fromJson(Map<String, dynamic> json) {
     return ReminderModel(
-      id: json['id'],
-      eventId: json['event_id'] ?? 0,
-      title: json['title'] ?? '',
-      remindAt: DateTime.parse(json['remind_at']),
-      eventDateTime: DateTime.parse(json['start_datetime']),
-      remindBefore: json['remind_before'] ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id'].toString()) ?? 0,
+      eventId: json['event_id'] is int
+          ? json['event_id']
+          : int.tryParse(json['event_id'].toString()) ?? 0,
+      title: json['title']?.toString() ?? '',
+      eventDateTime: DateTime.tryParse(json['start_datetime'] ?? '') ?? DateTime.now(),
+      remindAt: DateTime.tryParse(json['remind_at'] ?? '') ?? DateTime.now(),
+      remindBefore: int.tryParse(json['remind_before']?.toString() ?? '0') ?? 0,
     );
   }
 
@@ -34,8 +36,14 @@ class ReminderModel {
       "event_id": eventId,
       "title": title,
       "remind_at": remindAt.toIso8601String(),
-      "start_datetime": remindAt.toIso8601String(),
+      "start_datetime": eventDateTime.toIso8601String(),
       "remind_before": remindBefore,
     };
+  }
+
+  @override
+  String toString() {
+    return 'ReminderModel(id: $id, eventId: $eventId, title: $title, '
+        'eventDateTime: $eventDateTime, remindAt: $remindAt, remindBefore: $remindBefore)';
   }
 }

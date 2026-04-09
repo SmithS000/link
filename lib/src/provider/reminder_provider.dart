@@ -14,6 +14,12 @@ class ReminderProvider extends ChangeNotifier {
   String? get error => _error;
   bool get loading => _loading;
 
+  bool _dateEnabled = false;
+  bool _timeEnabled = false;
+
+  bool get dateEnabled => _dateEnabled;
+  bool get timeEnabled => _timeEnabled;
+
   ReminderProvider() {
     init();
   }
@@ -34,6 +40,7 @@ class ReminderProvider extends ChangeNotifier {
     try {
       final data = await _repository.getReminders();
       _reminders = data;
+      print("fetchReminders function: $data");
     } catch (e) {
       _error = "Failed to load reminders";
       debugPrint("fetchReminders error: $e");
@@ -95,5 +102,31 @@ class ReminderProvider extends ChangeNotifier {
       "Filtered reminders for ${date.toIso8601String()}: ${filtered.length}",
     );
     return filtered;
+  }
+
+
+  //////////////////////////////////////////////////////////////////////////////
+  void toggleSwitch({required bool isOpen, required bool currentValue, required String type}) {
+    bool newValue = currentValue;
+    if (!currentValue) {
+      newValue = isOpen;
+    }
+
+    if (type == 'date') {
+      _dateEnabled = newValue;
+    } else if (type == 'time') {
+      _timeEnabled = newValue;
+    }
+
+    notifyListeners();
+  }
+
+   void setSwitch(String type, bool value) {
+    if (type == 'date') {
+      _dateEnabled = value;
+    } else if (type == 'time') {
+      _timeEnabled = value;
+    }
+    notifyListeners();
   }
 }

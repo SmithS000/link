@@ -23,7 +23,6 @@ class Settingtile extends StatelessWidget {
                 onPressed: onTap,
               ),
             ),
-            // Divider(height: 23)
           ],
         ),
       ],

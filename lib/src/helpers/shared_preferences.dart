@@ -51,4 +51,4 @@ class AppPreferences {
   Future<void> clearAll() async {
     await _prefs?.clear();
   }
-}
+} 

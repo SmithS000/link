@@ -4,23 +4,23 @@ import 'package:link/src/theme/theme.dart';
 
 class ThemeProvider with ChangeNotifier {
   ThemeData _themeData = lightmode;
+  bool _isDarkMode = false;
 
   ThemeData get theme => _themeData;
+  bool get isDarkMode => _isDarkMode;
 
-  bool get isDarkMode => _themeData == darkmode;
-
-  /// Load saved theme on app start
   Future<void> loadTheme() async {
     final prefs = await AppPreferences.getInstance();
-    final isDark = prefs.getDarkMode();
+    _isDarkMode = prefs.getDarkMode();
 
-    _themeData = isDark ? darkmode : lightmode;
+    _themeData = _isDarkMode ? darkmode : lightmode;
     notifyListeners();
   }
 
-  /// Toggle + save theme
   Future<void> themeToggler(bool value) async {
+    _isDarkMode = value;
     _themeData = value ? darkmode : lightmode;
+
     notifyListeners();
 
     final prefs = await AppPreferences.getInstance();

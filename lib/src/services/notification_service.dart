@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as timezone;
@@ -32,31 +34,44 @@ class NotificationService {
   }
 
   /// Schedule a one-time notification
-  Future<void> scheduleReminder({
-    required int id,
-    required String title,
-    required DateTime remindAt,
-  }) async {
-    if (!_initialized) {
-      await init(); // Ensure initialized before scheduling
-    }
-
-    await _notifications.zonedSchedule(
-      id: id,
-      title: title,
-      body: title, // Optional: add body
-      scheduledDate: timezone.TZDateTime.from(remindAt, timezone.local),
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'event_channel', // channel ID
-          'Event Reminders', // channel name
-          importance: Importance.high,
-          priority: Priority.high,
-        ),
-      ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-    );
+Future<void> scheduleReminder({
+  required int id,
+  required String title,
+  required DateTime remindAt,
+}) async {
+  if (!_initialized) {
+    await init();
   }
+
+  final bigTextStyle = BigTextStyleInformation(
+    "Your event \"$title\" is coming up.\n"
+    "Scheduled time: ${remindAt.toLocal()}",
+    contentTitle: "Event Reminder",
+  );
+
+  await _notifications.zonedSchedule(
+    id: id,
+    title: "Reminder: $title",
+    body: "Your event starts soon",
+    scheduledDate: timezone.TZDateTime.from(remindAt, timezone.local),
+    notificationDetails: NotificationDetails(
+      android: AndroidNotificationDetails(
+        'event_channel',
+        'Event Reminders',
+        channelDescription: 'Notifications for upcoming events',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+        enableVibration: true,
+        enableLights: true,
+        color: const Color(0xFF6C63FF),
+        icon: '@mipmap/ic_launcher',
+        styleInformation: bigTextStyle,
+      ),
+    ),
+    androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+  );
+}
 
   /// Cancel a scheduled notification
   Future<void> cancelReminder(int id) async {

@@ -6,57 +6,58 @@ import 'package:link/src/helpers/secure_storage.dart';
 //Handles HTTP requests only.
 
 class ApiClient {
-  static const String baseUrl = "http://10.75.213.93:3000";
+  static const String baseUrl = "http://192.168.0.17:3000";
 
   //////////////////////////////////////////////////////////////////////////////
   static Future<http.Response> get(String path) async {
-  try {
-    final secure = SecureStorage();
-    String? token = await secure.getAccessToken();
+    try {
+      final secure = SecureStorage();
+      String? token = await secure.getAccessToken();
 
-    if (token == null) {
-      throw Exception("No access token found. Please login.");
-    }
-
-    print("Access token: $token");
-
-    final response = await http.get(
-      Uri.parse("$baseUrl$path"),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer $token",
-      },
-    );
-
-    // Token expired → refresh
-    if (response.statusCode == 401) {
-      print("Access token expired. Refreshing...");
-
-      final newToken = await refreshAccessToken();
-
-      if (newToken == null) {
-        await secure.clearToken();
-        throw Exception("Session expired. Please login again.");
+      if (token == null) {
+        throw Exception("No access token found. Please login.");
       }
 
-      // Save new access token only
-      await secure.saveAccessToken(newToken);
+      print("Access token: $token");
 
-      // Retry request once
-      return await http.get(
+      final response = await http.get(
         Uri.parse("$baseUrl$path"),
         headers: {
           "Content-Type": "application/json",
-          "Authorization": "Bearer $newToken",
+          "Authorization": "Bearer $token",
         },
       );
-    }
 
-    return response;
-  } catch (e) {
-    throw Exception("Failed to make GET request: $e");
+      // Token expired → refresh
+      if (response.statusCode == 401) {
+        print("Access token expired. Refreshing...");
+
+        final newToken = await refreshAccessToken();
+
+        if (newToken == null) {
+          await secure.clearToken();
+          throw Exception("Session expired. Please login again.");
+        }
+
+        // Save new access token only
+        await secure.saveAccessToken(newToken);
+
+        // Retry request once
+        return await http.get(
+          Uri.parse("$baseUrl$path"),
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer $newToken",
+          },
+        );
+      }
+
+      return response;
+    } catch (e) {
+      throw Exception("Failed to make GET request: $e");
+    }
   }
-}
+
   //////////////////////////////////////////////////////////////////////////////
   static Future<http.Response> post(
     String path,
@@ -159,4 +160,20 @@ class ApiClient {
   }
 
   ///
+  static Future<http.Response> deleteBY(
+  String path,
+  Map<String, dynamic> body,
+) async {
+  final secure = SecureStorage();
+  String? token = await secure.getAccessToken();
+
+  return http.delete(
+    Uri.parse("$baseUrl$path"),
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer $token", 
+    },
+    body: jsonEncode(body),
+  );
+}
 }

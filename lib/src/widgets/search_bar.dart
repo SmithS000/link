@@ -1,151 +1,96 @@
-import 'dart:math';
-
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:link/src/models/event_model.dart';
+import 'package:link/src/models/event_search_model.dart';
 import 'package:link/src/provider/event_provider.dart';
-import 'package:link/src/screens/discover/discover.dart';
 import 'package:link/src/screens/eventDetails/event_details_page.dart';
-import 'package:link/src/widgets/event_card.dart';
-import 'package:link/src/widgets/listview_cards.dart';
-import 'package:link/src/widgets/location_card.dart';
 import 'package:link/src/widgets/search_cards.dart';
 import 'package:provider/provider.dart';
 
 class SearchBarDelegate extends SearchDelegate {
+  final EventSearchFilters filters;
 
-  SearchBarDelegate() : super(searchFieldLabel: 'Search events...');
+  SearchBarDelegate({required this.filters})
+    : super(searchFieldLabel: 'Search events...');
 
-  @override
-  List<Widget>? buildActions(BuildContext context) {
-    // clear button
-    IconButton(
-      icon: Icon(Icons.clear),
-      onPressed: () {
-        query = "";
-      },
-    );
+  Timer? _debounce;
+  String _lastQuery = "";
+
+  void _onQueryChanged(BuildContext context) {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      if (query.trim().isEmpty) return;
+
+      context.read<EventProvider>().fetchEventsBySearch(
+        searchQuery: query.trim(),
+        filters: filters,
+      );
+    });
   }
 
+  //////////////////////////////////////////////////////////////////////////////
+  @override
+  List<Widget>? buildActions(BuildContext context) {
+    return [
+      IconButton(
+        icon: const Icon(Icons.clear),
+        onPressed: () {
+          query = "";
+          _lastQuery = "";
+          _debounce?.cancel();
+          context.read<EventProvider>().clearSearch();
+          showSuggestions(context);
+        },
+      ),
+    ];
+  }
+
+  //////////////////////////////////////////////////////////////////////////////
   @override
   Widget? buildLeading(BuildContext context) {
-    // return button
-    IconButton(
-      icon: Icon(Icons.arrow_back_ios_new),
+    return IconButton(
+      icon: const Icon(Icons.arrow_back_ios_new),
       onPressed: () {
+        _debounce?.cancel();
         close(context, null);
       },
     );
   }
 
+  //////////////////////////////////////////////////////////////////////////////
   @override
   Widget buildSuggestions(BuildContext context) {
-    // handles the event suggestion
-    final events = context.watch<EventProvider>().events;
+    // Only trigger search if query changed
+    if (query.isNotEmpty && query != _lastQuery) {
+      _lastQuery = query;
+      _onQueryChanged(context);
+    }
 
-    final suggestions = events.where((events) {
-      return events.title.toLowerCase().contains(query.toLowerCase());
-    }).toList();
+    final provider = context.watch<EventProvider>();
+    final events = provider.eventsBySearch;
 
-    return Column(
-      children: [
-        SizedBox(height: 20),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage("assets/map_1.jpg"),
-                fit: BoxFit.cover,
-              ),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Center(
-                child: Card(
-                  child: ListTile(
-                    leading: Icon(Icons.map_outlined),
-                    title: Text(
-                      'See in map view',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    trailing: Icon(Icons.arrow_forward_ios_rounded),
-                    onTap: () {
-                      close(context, null);
-                      Navigator.pushNamed(
-                        context,
-                        "/discover",
-                      
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
+    // Show previous results while loading
+    if (events.isEmpty && provider.isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
 
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 20),
-            child: ListView.builder(
-              itemCount: suggestions.length,
-              itemBuilder: (context, index) {
-                final event = suggestions[index];
-
-                return SearchCards(
-                  eventModel: event,
-                  onTap: () {
-                    query = event.title;
-                    showResults(context);
-                  },
-                );
-              },
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  @override
-  Widget buildResults(BuildContext context) {
-    // handle the search results
-    final events = context.watch<EventProvider>().events;
-
-    final results = events.where((events) {
-      return events.title.toLowerCase().contains(query.toLowerCase());
-    }).toList();
+    if (events.isEmpty && query.isNotEmpty && !provider.isLoading) {
+      return const Center(child: Text("No results found"));
+    }
 
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-          child: Row(
-            children: [
-              Text(
-                "${results.length} Results Found",
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
-        ),
-
+        // Map card...
         Expanded(
           child: ListView.builder(
-            itemCount: results.length,
+            itemCount: events.length,
             itemBuilder: (context, index) {
-              final selectedEvent = results[index];
+              final event = events[index];
               return SearchCards(
-                eventModel: selectedEvent,
+                eventModel: event,
                 onTap: () {
-                  close(context, selectedEvent);
-                  Navigator.pushNamed(
-                    context,
-                    "/details",
-                    arguments: EventDetailsPage(event: selectedEvent),
-                  );
+                  query = event.title;
+                  showResults(context);
                 },
               );
             },
@@ -155,21 +100,87 @@ class SearchBarDelegate extends SearchDelegate {
     );
   }
 
-  //handles the search page design
+  //////////////////////////////////////////////////////////////////////////////
+@override
+Widget buildResults(BuildContext context) {
+  final provider = context.watch<EventProvider>();
+  final results = provider.eventsBySearch;
+
+  // Show previous results if loading
+  if (provider.isLoading && results.isNotEmpty) {
+    return ListView.builder(
+      itemCount: results.length,
+      itemBuilder: (context, index) {
+        final event = results[index];
+        return SearchCards(
+          eventModel: event,
+          onTap: () {
+            _debounce?.cancel();
+            close(context, event);
+            Navigator.pushNamed(
+              context,
+              "/details",
+              arguments: EventDetailsPage(event: event),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  // Show loader only if no results yet
+  if (provider.isLoading && results.isEmpty) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  // Show empty state
+  if (results.isEmpty) {
+    return Center(child: Text('No results found for "$query"'));
+  }
+
+  // Normal results
+  return ListView.builder(
+    itemCount: results.length,
+    itemBuilder: (context, index) {
+      final event = results[index];
+      return SearchCards(
+        eventModel: event,
+        onTap: () {
+          _debounce?.cancel();
+          close(context, event);
+          Navigator.pushNamed(
+            context,
+            "/details",
+            arguments: EventDetailsPage(event: event),
+          );
+        },
+      );
+    },
+  );
+}
+
+  //////////////////////////////////////////////////////////////////////////////
   @override
   ThemeData appBarTheme(BuildContext context) {
     final theme = Theme.of(context);
-    return theme.copyWith(
-      appBarTheme: AppBarTheme(
-        elevation: 0,
-        shape: Border(bottom: BorderSide()),
-      ),
 
+    return theme.copyWith(
+      appBarTheme: const AppBarTheme(elevation: 0),
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
-        contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        hintStyle: TextStyle(fontSize: 15),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: 10,
+        ),
+        hintStyle: const TextStyle(fontSize: 15),
       ),
     );
+  }
+
+  //////////////////////////////////////////////////////////////////////////////
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
   }
 }
